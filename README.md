@@ -1,36 +1,141 @@
-# PDB2Graph: PyMOL Plugin for Protein Structure Networks
+# PDB2Graph
 
-This repository contains a PyMOL plugin for constructing, analyzing, and visualizing protein structure networks (PSNs) directly within a structural biology workflow.
+## A Structural Reasoning Interface for PyMOL
 
-## Overview
+![PDB2Graph icon](assets/pdb2graph_icon.png)
 
-The plugin enables:
+PDB2Graph is a PyMOL plugin for constructing, visualizing, and analyzing
+protein structure networks (PSNs) directly from protein structures.
 
-- Construction of protein structure networks from PDB structures
-- Visualization of residue-level interaction graphs in PyMOL
-- Calculation of network centrality metrics (degree, betweenness, closeness, eigenvector)
-- Exploration of structure–network relationships in ligand-bound proteins
+The plugin enables topology-aware exploration of:
+- residue interaction networks,
+- communication pathways,
+- graph centralities,
+- ligand-inclusive PSNs,
+- and comparative structural analysis.
 
-## Background
+PDB2Graph is designed to support structure-constrained reasoning about
+protein organization, communication topology, and ligand-mediated effects.
 
-Earlier versions of the plugin relied on the RING server for PSN generation. Changes to the RING API resulted in unreliable or empty outputs, motivating the development of an internal PSN generation pipeline.
+---
 
-## Current Direction
+# Features
 
-The project is transitioning toward a fully self-contained PSN engine, including:
+- Internal protein structure network (PSN) generation
+- Ligand-inclusive and protein-only graph construction
+- Betweenness centrality visualization
+- Edge betweenness communication pathway visualization
+- Closeness, degree, and eigenvector centrality analysis
+- Comparative PSN analysis between structures
+- Interactive visualization directly inside PyMOL
+- Sequence-centrality plotting
+- Cached overlay rendering for rapid visualization reset
 
-- Distance-based and contact-based graph construction (e.g., Cα–Cα thresholds)
-- Edge weighting based on geometric or interaction features
-- Integration with downstream analysis (centrality, graph traversal, ML pipelines)
+---
 
-## Status
+## Core Analysis Modes
 
-The plugin is under active redevelopment following the transition away from external dependencies. Previous versions were demonstrated in research settings (e.g., Blind Lab), and current work focuses on rebuilding the PSN generation layer for robustness and reproducibility.
+### Protein Structure Networks
 
-## Long-Term Goal
+Generate residue interaction graphs directly from structures.
 
-To provide an interactive structural analysis tool that bridges:
+### Centrality Analysis
 
-Structure → Graph → Network Analysis → Machine Learning
+Visualize betweenness, closeness, degree, and eigenvector centrality.
 
-within a single PyMOL-based interface.
+### Communication Pathways
+
+Highlight edge betweenness communication backbones.
+
+### Comparative Topology
+
+Compare graph organization between structures or ligand states.
+
+### Pocket-Aware Visualization
+
+Overlay CASTp pockets and communication topology.
+
+---
+
+# Quick Installation
+
+## Requirements
+
+- PyMOL
+- Python 3.x
+
+## Install PDB2Graph
+
+1. Download this repository as a ZIP from GitHub.
+2. Open PyMOL.
+3. Go to:
+   `Plugin → Plugin Manager → Install New Plugin`
+4. Select the downloaded `pdb2graph.zip` file.
+5. Follow prompts to complete installation.
+6. Launch PDB2Graph from the Plugin menu.
+7. If dependencies are missing, PDB2Graph will offer to install them automatically into PyMOL’s Python environment.
+8. Restart PyMOL after dependency installation if prompted.
+
+
+
+
+---
+
+# Example Workflow
+
+1. Load a PDB structure into PyMOL
+2. Generate a protein structure network
+3. Compute graph centralities
+4. Visualize top communication pathways
+5. Compare multiple structures or ligand states
+
+---
+
+# Example Applications
+
+- Identification of communication bottlenecks
+- Comparison of apo vs holo network topology
+- Visualization of ligand-mediated communication pathways
+- Exploration of allosteric communication regions
+- Structure-constrained reasoning about ligandable regions
+
+---
+
+# Design Philosophy
+
+PDB2Graph treats protein structures as residue interaction networks and
+provides topology-aware visualization directly inside PyMOL.
+
+Rather than focusing solely on geometric structure, the plugin emphasizes:
+- communication topology,
+- graph organization,
+- and interaction architecture.
+
+---
+
+# Planned Features (v2.0)
+
+- Pocket/cavity integration
+- CASTp and PyVOL support
+- Pocket–pathway overlap analysis
+- Communication corridor scoring
+- Enhanced topology-aware reasoning workflows
+
+---
+
+# Citation
+
+If you use PDB2Graph in your work, please cite this repository.
+
+---
+
+# License
+
+MIT License
+
+---
+
+# Author
+
+David Foutch
+AgenticGraphAI
