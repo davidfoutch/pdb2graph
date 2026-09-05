@@ -66,7 +66,7 @@ Overlay CASTp pockets and communication topology.
 
 ## Install PDB2Graph
 
-1. Download this repository as a ZIP from GitHub.
+1. [Download the installable `pdb2graph.zip` archive](https://raw.githubusercontent.com/AgenticGraphAI/pdb2graph/main/pdb2graph.zip).
 2. Open PyMOL.
 3. Go to:
    `Plugin → Plugin Manager → Install New Plugin`
@@ -75,6 +75,12 @@ Overlay CASTp pockets and communication topology.
 6. Launch PDB2Graph from the Plugin menu.
 7. If dependencies are missing, PDB2Graph will offer to install them automatically into PyMOL’s Python environment.
 8. Restart PyMOL after dependency installation if prompted.
+
+## Tutorial
+
+Follow the [complete 1YOK protein-only tutorial](docs/1yok-tutorial.md) to
+generate a PSN, calculate node and edge centralities, visualize the results,
+and export the underlying CSV data.
 
 
 
