@@ -22,7 +22,7 @@ protein organization, communication topology, and ligand-mediated effects.
 # Features
 
 - Internal protein structure network (PSN) generation
-- Ligand-inclusive and protein-only graph construction
+- Protein-only and automatically detected ligand-inclusive graph construction
 - Betweenness centrality visualization
 - Edge betweenness communication pathway visualization
 - Closeness, degree, and eigenvector centrality analysis
@@ -38,6 +38,12 @@ protein organization, communication topology, and ligand-mediated effects.
 ### Protein Structure Networks
 
 Generate residue interaction graphs directly from structures.
+
+Protein-only mode contains standard amino-acid residues. Ligand-inclusive mode
+automatically adds contacting non-polymer organic ligands as graph nodes while
+excluding hydrogens, crystallographic waters, and non-organic ions. Detected
+ligands are reported in the PyMOL console and displayed at their heavy-atom
+centroids.
 
 ### Centrality Analysis
 

@@ -3,9 +3,32 @@ import numpy as np
 import pandas as pd
 from collections import defaultdict
 from scipy.spatial import cKDTree
+from .psn_graph import is_standard_residue
 
 
-def get_residue_atom_coords(object_name, chains=None, heavy_only=True, state=1):
+def build_atom_selection(object_name, include_ligands=True):
+    """Build the PyMOL selection used for PSN contact detection.
+
+    Ligand-inclusive mode keeps the protein plus non-polymer organic groups.
+    PyMOL's ``solvent`` selector removes crystallographic waters, while
+    ``organic`` excludes elemental ions.  Hydrogen removal is handled
+    independently by ``heavy_only`` during coordinate collection.
+    """
+    if include_ligands:
+        return (
+            f"({object_name}) and "
+            "(polymer.protein or ((not polymer) and organic and not solvent))"
+        )
+    return f"({object_name}) and polymer.protein"
+
+
+def get_residue_atom_coords(
+    object_name,
+    chains=None,
+    heavy_only=True,
+    state=1,
+    include_ligands=True,
+):
     atoms = []
     chain_filter = set(chains) if chains else None
 
@@ -15,9 +38,14 @@ def get_residue_atom_coords(object_name, chains=None, heavy_only=True, state=1):
         "heavy_only": heavy_only,
     }
 
+    atom_selection = build_atom_selection(
+        object_name,
+        include_ligands=include_ligands,
+    )
+
     cmd.iterate_state(
         state,
-        object_name,
+        atom_selection,
         "if (not chain_filter or chain in chain_filter) and resi and resn and name:\n"
         "    if (not heavy_only) or elem != 'H':\n"
         "        try:\n"
@@ -36,12 +64,20 @@ def get_residue_atom_coords(object_name, chains=None, heavy_only=True, state=1):
     return res_ids, coords
 
 
-def build_psn_from_object(object_name, cutoff=4.5, chains=None, heavy_only=True, state=1):
+def build_psn_from_object(
+    object_name,
+    cutoff=4.5,
+    chains=None,
+    heavy_only=True,
+    state=1,
+    include_ligands=True,
+):
     res_ids, coords = get_residue_atom_coords(
         object_name=object_name,
         chains=chains,
         heavy_only=heavy_only,
         state=state,
+        include_ligands=include_ligands,
     )
 
     if len(coords) == 0:
@@ -116,6 +152,7 @@ def draw_psn_graph(
     edge_radius=0.08,
     node_color="yellow",
     edge_color="red",
+    ligand_node_color="cyan",
     zoom_buffer=10,
 ):
     cmd.delete(graph_object)
@@ -142,6 +179,7 @@ def draw_psn_graph(
             chain=str(chain),
             resi=str(resi),
             resn=str(resn),
+            segi="PROT" if is_standard_residue(rid) else "LIG",
         )
         node_map[rid] = atom_name
 
@@ -176,6 +214,7 @@ def draw_psn_graph(
 
     cmd.set("sphere_scale", node_scale, graph_object)
     cmd.color(node_color, graph_object)
+    cmd.color(ligand_node_color, f"{graph_object} and segi LIG")
 
     cmd.hide("everything", f"{object_name} and not chain A")
     cmd.show("cartoon", f"{object_name} and chain A")
@@ -185,6 +224,5 @@ def draw_psn_graph(
     cmd.refresh()
 
     print(f"[PDB2Graph] Rendered graph: {graph_object}")
-
 
 

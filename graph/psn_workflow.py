@@ -1,5 +1,6 @@
 from . import psn_builder
 from . import psn_graph
+from ..visualization import view
 
 def create_graph_edges(self):
     object_name = self.dropdown3.currentText().strip()
@@ -13,18 +14,28 @@ def create_graph_edges(self):
         chains=["A"],
         heavy_only=True,
         state=1,
+        include_ligands=True,
     )
 
     protein_wdf = psn_graph.filter_edge_table(wdf, protein_only=True)
     protein_udf = psn_graph.filter_edge_table(udf, protein_only=True)
     ligand_wdf = psn_graph.filter_edge_table(wdf, protein_only=False)
     ligand_udf = psn_graph.filter_edge_table(udf, protein_only=False)
+    detected_ligands = psn_graph.ligand_residues(ligand_udf)
 
     print(
         f"[PDB2Graph] Built PSN for {object_name}: "
         f"{len(protein_udf)} protein-only edges; "
         f"{len(ligand_udf)} ligand-inclusive edges"
     )
+    if detected_ligands:
+        ligand_labels = ", ".join(
+            f"{resn} chain {chain} residue {resi}"
+            for chain, resi, resn in detected_ligands
+        )
+        print(f"[PDB2Graph] Detected contacting ligand(s): {ligand_labels}")
+    else:
+        print("[PDB2Graph] No contacting organic ligand detected.")
 
     if len(protein_udf) == 0:
         print("[PDB2Graph] No edges found. Nothing drawn.")
@@ -125,3 +136,8 @@ def create_graph_edges(self):
     self.current_wdf = self.psn_store[object_name][active_mode]["wdf"]
     self.current_udf = self.psn_store[object_name][active_mode]["udf"]
     self.current_object_name = object_name
+
+    # Only one PSN visualization is shown at a time. The checkboxes determine
+    # whether that view is protein-only or ligand-inclusive and weighted or
+    # unweighted.
+    view.show_as_cartoon(self)

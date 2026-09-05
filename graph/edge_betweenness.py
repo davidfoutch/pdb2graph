@@ -1,6 +1,7 @@
 import pandas as pd
 from pymol import cmd
 import networkx as nx
+from . import psn_builder
 
 
 def _include_edge_weights(self):
@@ -195,33 +196,12 @@ def create_weighted_edges(self, dropdown3):
         atom1_name = f"E{i}_A"
         atom2_name = f"E{i}_B"
 
-        sel1 = (
-            f"model {protein} "
-            f"and chain {chain1} "
-            f"and resi {resi1} "
-            f"and name CA "
-            f"and alt ''+A"
-        )
+        coord1 = psn_builder.get_display_coord(protein, u)
+        coord2 = psn_builder.get_display_coord(protein, v)
 
-        sel2 = (
-            f"model {protein} "
-            f"and chain {chain2} "
-            f"and resi {resi2} "
-            f"and name CA "
-            f"and alt ''+A"
-        )
-
-        n1 = cmd.count_atoms(sel1)
-        n2 = cmd.count_atoms(sel2)
-
-        if n1 != 1 or n2 != 1:
-            print(f"[PDB2Graph] Bad selection:")
-            print(sel1, "->", n1)
-            print(sel2, "->", n2)
+        if coord1 is None or coord2 is None:
+            print(f"[PDB2Graph] Could not locate edge endpoint: {u} - {v}")
             continue
-
-        coord1 = cmd.get_atom_coords(sel1)
-        coord2 = cmd.get_atom_coords(sel2)
 
         ebc_radius = _scaled_radius(
             score,
@@ -253,7 +233,6 @@ def create_weighted_edges(self, dropdown3):
             print(f"[PDB2Graph] Could not render edge {u} - {v}: {e}")
 
     cmd.bg_color("white")
-    cmd.remove("resn HOH")
     cmd.hide("sticks", f"{protein} and polymer and not name CA")
 
     cmd.rebuild()

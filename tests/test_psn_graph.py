@@ -1,6 +1,6 @@
 import pandas as pd
 
-from graph.psn_graph import filter_edge_table
+from graph.psn_graph import filter_edge_table, ligand_residues
 
 
 def test_protein_only_edges_exclude_non_amino_acid_endpoints():
@@ -34,3 +34,4 @@ def test_ligand_inclusive_edges_preserve_raw_heavy_atom_contacts():
 
     assert filtered.equals(edges)
     assert filtered is not edges
+    assert ligand_residues(filtered) == [ligand]

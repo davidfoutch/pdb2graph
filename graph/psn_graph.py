@@ -32,6 +32,12 @@ def filter_edge_table(edge_df, protein_only=True):
     )
     return edge_df.loc[mask].copy().reset_index(drop=True)
 
+
+def ligand_residues(edge_df):
+    """Return non-amino-acid nodes retained in a ligand-inclusive edge table."""
+    residues = set(edge_df["Residue1"]).union(set(edge_df["Residue2"]))
+    return sorted(residue for residue in residues if not is_standard_residue(residue))
+
 def create_internal_graph(wdf, protein_only=True):
     G = nx.Graph()
 

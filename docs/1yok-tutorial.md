@@ -125,6 +125,14 @@ PDB2Graph writes four files:
 - **AvgDist:** mean distance across those qualifying atom pairs
 - **Display coordinate:** C-alpha coordinate of each protein residue
 
+When **Include ligand** is selected, PDB2Graph automatically adds contacting
+non-polymer organic residues to the graph. Hydrogens, solvent molecules, and
+non-organic ions are excluded. Each detected ligand residue is represented as
+one node and displayed at its heavy-atom centroid. The ligand participates in
+the centrality calculation, so protein-residue centralities can differ from
+their protein-only values. PDB2Graph reports the detected ligand identifiers in
+the PyMOL console; for 1YOK, the detected ligand is `P6L`, chain A, residue 100.
+
 `Weight` is contact multiplicity, not an energetic interaction strength.
 Unresolved residues absent from the experimental model cannot appear as nodes.
 
