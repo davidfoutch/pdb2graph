@@ -7,6 +7,7 @@ from pymol.Qt import QtWidgets
 import os
 import inspect
 import importlib
+import pandas as pd
 from pathlib import Path
 
 from .centrality import betweenness, closeness, degree, eigenvector
