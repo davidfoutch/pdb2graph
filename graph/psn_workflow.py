@@ -15,16 +15,25 @@ def create_graph_edges(self):
         state=1,
     )
 
-    print(f"[PDB2Graph] Built PSN for {object_name}: {len(udf)} edges")
+    protein_wdf = psn_graph.filter_edge_table(wdf, protein_only=True)
+    protein_udf = psn_graph.filter_edge_table(udf, protein_only=True)
+    ligand_wdf = psn_graph.filter_edge_table(wdf, protein_only=False)
+    ligand_udf = psn_graph.filter_edge_table(udf, protein_only=False)
 
-    if len(udf) == 0:
+    print(
+        f"[PDB2Graph] Built PSN for {object_name}: "
+        f"{len(protein_udf)} protein-only edges; "
+        f"{len(ligand_udf)} ligand-inclusive edges"
+    )
+
+    if len(protein_udf) == 0:
         print("[PDB2Graph] No edges found. Nothing drawn.")
         return
 
     psn_builder.draw_psn_graph(
         object_name=object_name,
-        udf=udf,
-        wdf=wdf,
+        udf=protein_udf,
+        wdf=protein_wdf,
         weighted=False,
         graph_object=f"{object_name}_PSN_protein_only",
         node_scale=0.15,
@@ -35,8 +44,8 @@ def create_graph_edges(self):
 
     psn_builder.draw_psn_graph(
         object_name=object_name,
-        udf=udf,
-        wdf=wdf,
+        udf=protein_udf,
+        wdf=protein_wdf,
         weighted=True,
         graph_object=f"{object_name}_PSN_protein_only_weighted",
         node_scale=0.15,
@@ -47,8 +56,8 @@ def create_graph_edges(self):
 
     psn_builder.draw_psn_graph(
         object_name=object_name,
-        udf=udf,
-        wdf=wdf,
+        udf=ligand_udf,
+        wdf=ligand_wdf,
         weighted=False,
         graph_object=f"{object_name}_PSN_ligand_inclusive",
         node_scale=0.15,
@@ -59,8 +68,8 @@ def create_graph_edges(self):
 
     psn_builder.draw_psn_graph(
         object_name=object_name,
-        udf=udf,
-        wdf=wdf,
+        udf=ligand_udf,
+        wdf=ligand_wdf,
         weighted=True,
         graph_object=f"{object_name}_PSN_ligand_inclusive_weighted",
         node_scale=0.15,
@@ -77,25 +86,25 @@ def create_graph_edges(self):
 
 
     G_protein = psn_graph.create_internal_graph(
-        wdf,
-        protein_only=True
+        protein_wdf,
+        protein_only=False
     )
 
     G_ligand = psn_graph.create_internal_graph(
-        wdf,
+        ligand_wdf,
         protein_only=False
     )
 
     self.psn_store[object_name] = {
         "protein_only": {
-            "wdf": wdf,
-            "udf": udf,
+            "wdf": protein_wdf,
+            "udf": protein_udf,
             "G": G_protein,
             "centralities": {},
         },
         "ligand_inclusive": {
-            "wdf": wdf,
-            "udf": udf,
+            "wdf": ligand_wdf,
+            "udf": ligand_udf,
             "G": G_ligand,
             "centralities": {},
         },
@@ -112,6 +121,7 @@ def create_graph_edges(self):
         print(f"  {mode_name} graph nodes: {G.number_of_nodes()}")
         print(f"  {mode_name} graph edges: {G.number_of_edges()}")
 
-    self.current_wdf = wdf
-    self.current_udf = udf
+    active_mode = self.get_active_psn_mode()
+    self.current_wdf = self.psn_store[object_name][active_mode]["wdf"]
+    self.current_udf = self.psn_store[object_name][active_mode]["udf"]
     self.current_object_name = object_name
