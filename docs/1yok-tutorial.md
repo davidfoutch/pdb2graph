@@ -136,6 +136,15 @@ the PyMOL console; for 1YOK, the detected ligand is `P6L`, chain A, residue 100.
 `Weight` is contact multiplicity, not an energetic interaction strength.
 Unresolved residues absent from the experimental model cannot appear as nodes.
 
+## Comparing two structures
+
+Pairwise edge comparison matches residues by chain identifier and residue
+number; PDB2Graph does not calculate residue correspondence from a sequence or
+structural alignment. Comparison structures must therefore use corresponding
+chain IDs and residue numbering. The **Align + Space** control superposes the
+chain-A C-alpha atoms for visualization, but it does not renumber residues or
+alter the identifiers used for edge matching.
+
 ## Resetting the display
 
 - **Restore PSN** restores the selected PSN overlay.

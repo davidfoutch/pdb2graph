@@ -5,3 +5,4 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+pdb2graph-original-with-metadata.zip

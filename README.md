@@ -88,6 +88,42 @@ Follow the [complete 1YOK protein-only tutorial](docs/1yok-tutorial.md) to
 generate a PSN, calculate node and edge centralities, visualize the results,
 and export the underlying CSV data.
 
+Maintainers preparing an archived version should follow the
+[`v1.0.0` release checklist](docs/release-checklist.md).
+
+## Analysis settings and controls
+
+PDB2Graph currently uses the following fixed graph-construction settings:
+
+- PyMOL coordinate state 1
+- chain A
+- non-hydrogen atoms
+- a 4.5 Å atom–atom contact cutoff
+- one node per resolved standard amino-acid residue in protein-only mode
+- optional non-polymer organic ligand nodes in ligand-inclusive mode
+
+The centrality threshold accepts either a fraction (`0.15`) or, for edge
+betweenness, a percentage greater than one (`15`). Values between zero and one
+are recommended consistently across the interface. **Set as network** switches
+node-centrality output from the cartoon mapping to the node-link view.
+**Include ligand** selects the ligand-inclusive graph, and **Include edge
+weights** scales displayed edge widths using heavy-atom contact multiplicity;
+it does not make the NetworkX centrality calculations weighted.
+
+CASTp visualization accepts a CASTp `.poc` file and either comma-separated
+pocket IDs (`1,2,3`) or inclusive ranges (`1-4`). **Show common edges** adds
+contacts shared by both structures to the pairwise-comparison display.
+
+## Pairwise-comparison requirement
+
+Pairwise edge comparison matches residues by PyMOL chain identifier and residue
+number. It does not perform sequence alignment or establish residue
+correspondence automatically. Before comparing two structures, use models with
+corresponding chain IDs and residue numbering (renumber or otherwise prepare
+the structures first when necessary). **Align + Space** superposes chain-A
+C-alpha atoms for display, but it does not change the identifiers used to match
+network edges.
+
 
 
 
@@ -125,10 +161,9 @@ Rather than focusing solely on geometric structure, the plugin emphasizes:
 
 ---
 
-# Planned Features (v2.0)
+# Planned Features
 
-- Pocket/cavity integration
-- CASTp and PyVOL support
+- PyVOL pocket support
 - Pocket–pathway overlap analysis
 - Communication corridor scoring
 - Enhanced topology-aware reasoning workflows
@@ -137,7 +172,9 @@ Rather than focusing solely on geometric structure, the plugin emphasizes:
 
 # Citation
 
-If you use PDB2Graph in your work, please cite this repository.
+If you use PDB2Graph in your work, please use the metadata in
+[`CITATION.cff`](CITATION.cff). A version-specific DOI will be added when the
+first archived release is published.
 
 ---
 

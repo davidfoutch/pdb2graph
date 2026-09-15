@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use PDB2Graph, please cite the software using this metadata."
+title: "PDB2Graph: a structural reasoning interface for PyMOL"
+type: software
+version: 1.0.0
+date-released: 2026-09-14
+authors:
+  - given-names: David
+    family-names: Foutch
+    affiliation: Independent Researcher
+repository-code: "https://github.com/AgenticGraphAI/pdb2graph"
+url: "https://github.com/AgenticGraphAI/pdb2graph"
+license: MIT
+abstract: >-
+  PDB2Graph is a PyMOL plugin for constructing, visualizing, analyzing, and
+  comparing residue-contact protein structure networks, including
+  ligand-inclusive networks, NetworkX centralities, and CASTp pocket overlays.
+keywords:
+  - protein structure networks
+  - structural bioinformatics
+  - PyMOL
+  - network analysis
+  - graph centrality
